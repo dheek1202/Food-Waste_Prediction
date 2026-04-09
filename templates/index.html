@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Mess Food Flow | Prediction Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Local CSS -->
+    <link rel="stylesheet" href="/static/css/style.css">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+    
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <i data-lucide="utensils" class="logo-icon"></i>
+                <h1 class="logo-text">Food<span class="highlight">Flow</span></h1>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active"><i data-lucide="layout-dashboard"></i> Dashboard</a>
+                <a href="#" class="nav-item"><i data-lucide="history"></i> History</a>
+                <a href="#" class="nav-item"><i data-lucide="settings"></i> Settings</a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-info">
+                    <div class="avatar">OM</div>
+                    <div>
+                        <p class="user-name">Mess Supervisor</p>
+                        <p class="user-role">Admin</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="header">
+                <div>
+                    <h2 class="page-title">Next Day Menu Prediction</h2>
+                    <p class="page-subtitle">AI-powered servings and ingredient estimations.</p>
+                </div>
+                
+                <div class="date-selector">
+                    <label for="menu-date"><i data-lucide="calendar"></i> Date:</label>
+                    <input type="date" id="menu-date" class="date-input">
+                </div>
+            </header>
+
+            <div class="dashboard-stats">
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper blue"><i data-lucide="users"></i></div>
+                    <div class="stat-details">
+                        <h3>Total Strength</h3>
+                        <p>400</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper orange"><i data-lucide="user-minus"></i></div>
+                    <div class="stat-details">
+                        <h3>Expected Leaves</h3>
+                        <p>30</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon-wrapper green"><i data-lucide="user-check"></i></div>
+                    <div class="stat-details">
+                        <h3>Effective Strength</h3>
+                        <p class="highlight-text">370</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Menu Layout -->
+            <div class="menu-container" id="menu-container">
+                <!-- Breakfast Section -->
+                <section class="meal-section">
+                    <div class="section-header">
+                        <i data-lucide="coffee" class="section-icon"></i>
+                        <h3>Breakfast</h3>
+                    </div>
+                    <div class="dishes-grid" id="breakfast-grid">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </section>
+
+                <!-- Lunch Section -->
+                <section class="meal-section">
+                    <div class="section-header">
+                        <i data-lucide="sun" class="section-icon"></i>
+                        <h3>Lunch</h3>
+                    </div>
+                    <div class="dishes-grid" id="lunch-grid">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </section>
+
+                <!-- Dinner Section -->
+                <section class="meal-section">
+                    <div class="section-header">
+                        <i data-lucide="moon" class="section-icon"></i>
+                        <h3>Dinner</h3>
+                    </div>
+                    <div class="dishes-grid" id="dinner-grid">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Prediction Modal -->
+    <div class="modal-overlay" id="prediction-modal">
+        <div class="modal-content">
+            <button class="close-btn" id="close-modal"><i data-lucide="x"></i></button>
+            <div class="modal-header">
+                <div>
+                    <h2 id="modal-dish-name">Dish Name</h2>
+                    <p class="modal-subtitle" id="modal-meal-name">Meal Type</p>
+                </div>
+                <div class="ai-badge">
+                    <i data-lucide="sparkles"></i> AI Predicted
+                </div>
+            </div>
+            
+            <div class="prediction-cards">
+                <div class="pred-card">
+                    <i data-lucide="users"></i>
+                    <h4>Servings</h4>
+                    <p class="pred-value" id="pred-servings">0</p>
+                </div>
+                <div class="pred-card highlight">
+                    <i data-lucide="scale"></i>
+                    <h4>Total Target Weight</h4>
+                    <p class="pred-value" id="pred-kg">0.00 Kg</p>
+                </div>
+            </div>
+
+            <div class="ingredients-section">
+                <h3>Required Ingredients Breakdown</h3>
+                <div class="divider"></div>
+                <ul class="ingredients-list" id="ingredients-list">
+                    <!-- Loaded dynamically -->
+                </ul>
+            </div>
+            
+            <div class="modal-footer">
+                <button class="btn btn-primary" id="approve-btn">Approve Requirement</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Local JS -->
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
